@@ -41,6 +41,9 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
+import { ENGINES } from './engines';
+import { IMAGE_META } from './meta/images';
+import { PDF_META } from './meta/pdf';
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'images', colorVar: 'var(--blue)', icon: Image },
@@ -54,7 +57,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: 'utilities', colorVar: 'var(--orange)', icon: Wrench },
 ];
 
-export const TOOLS: ToolDefinition[] = [
+const BASE_TOOLS: ToolDefinition[] = [
   // Images
   {
     id: 'image-converter',
@@ -311,6 +314,20 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['unit', 'bytes', 'kb', 'mb', 'gb', 'px', 'rem', 'temperature'],
     component: lazy(() => import('./utilities/UnitConverterTool')),
   },
+];
+
+export const EXTRA_META = [...IMAGE_META, ...PDF_META];
+
+export const TOOLS: ToolDefinition[] = [
+  ...BASE_TOOLS,
+  ...EXTRA_META.map((meta) => ({
+    id: meta.id,
+    category: meta.category,
+    icon: meta.icon,
+    keywords: meta.keywords,
+    component: ENGINES[meta.engine],
+    props: meta.props,
+  })),
 ];
 
 export function getToolById(id: string): ToolDefinition | undefined {

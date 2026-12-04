@@ -4,11 +4,11 @@ Free browser tools that run on your device. PDFs, images, code, data, text, desi
 
 ## Tools
 
-33 tools in 9 categories.
+112 tools in 9 categories. The Images category has 79 of them.
 
 | Category | Tools |
 |---|---|
-| Images | Format converter and compressor, resize and crop, image to Base64, SVG preview and SVG to PNG |
+| Images | Converter and compressor, resize, crop and batch tools, 25 filters and effects, text and watermark, mockups and frames, stitch and split, GIF maker and frame extractor, favicon and app icons, background removal, blur and redact, EXIF viewer and remover, palette and color extractor, generators, webcam photo, SVG to PNG, image to Base64 |
 | PDF | Merge, split and extract pages, rotate pages, images to PDF |
 | Developer | JSON formatter and validator, JWT decoder, regex tester, Base64/URL/HTML codec, cron parser, Unix timestamp converter |
 | Data | CSV to JSON, YAML to JSON, number base converter, text diff |

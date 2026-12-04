@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PDFDocument, degrees } from 'pdf-lib';
+import { PDFDocument, degrees } from '@cantoo/pdf-lib';
 import { Download } from 'lucide-react';
 import { FileDropZone } from '../../components/FileDropZone';
 import { downloadBlob, parsePageRanges } from '../../lib/format';

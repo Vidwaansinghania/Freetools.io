@@ -148,3 +148,17 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     expect(formatHexDump(pngHeader)).toContain('89 50 4e 47');
   });
 });
+
+describe('registry integrity', () => {
+  it('has unique ids, a known engine and English text for every tool', async () => {
+    const { EXTRA_META } = await import('../../tools/registry');
+    const { ENGINES } = await import('../../tools/engines');
+    const ids = TOOLS.map((tool) => tool.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const meta of EXTRA_META) {
+      expect(ENGINES[meta.engine], meta.id).toBeDefined();
+      expect(LOCALES.en.tools[meta.id]?.title.length, meta.id).toBeGreaterThan(0);
+    }
+    expect(TOOLS.length).toBeGreaterThan(33);
+  });
+});

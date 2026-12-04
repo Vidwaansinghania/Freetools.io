@@ -6,11 +6,12 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   build: {
+    target: 'esnext',
     rollupOptions: {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
-          'vendor-pdf': ['pdf-lib'],
+          'vendor-pdf': ['@cantoo/pdf-lib'],
           'vendor-zip': ['jszip'],
           'vendor-qr': ['qrcode'],
         },

@@ -1,4 +1,14 @@
 import type { LocaleMessages } from '../types';
+import { IMAGE_META } from '../../tools/meta/images';
+import { PDF_META } from '../../tools/meta/pdf';
+
+/** Text for tools that share an engine, built from their metadata. */
+const extraTools = Object.fromEntries(
+  [...IMAGE_META, ...PDF_META].map((meta) => [
+    meta.id,
+    { title: meta.title, summary: meta.summary, description: `. Runs entirely in your browser; your files are never uploaded.` },
+  ]),
+);
 
 export const en: LocaleMessages = {
   meta: {
@@ -266,5 +276,6 @@ export const en: LocaleMessages = {
       summary: 'Storage, length, weight, temperature & CSS units',
       description: 'Type any number to view synchronized conversions across binary/decimal storage, metric/imperial, temperature, and CSS units.',
     },
+    ...extraTools,
   },
 };

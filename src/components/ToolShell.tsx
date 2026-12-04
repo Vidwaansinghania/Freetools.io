@@ -64,7 +64,7 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: To
             </div>
           }
         >
-          <ToolComponent />
+          <ToolComponent key={tool.id} {...(tool.props ?? {})} />
         </Suspense>
       </div>
     </div>
