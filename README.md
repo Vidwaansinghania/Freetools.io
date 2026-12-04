@@ -28,6 +28,10 @@ npm run build     # typecheck and production build into dist/
 npm run preview   # serve the production build
 ```
 
+## Publishing
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which tests and builds the site and publishes the result to the `gh-pages` branch. GitHub Pages serves that branch (Settings, Pages, Deploy from a branch, `gh-pages`, root).
+
 ## Add a tool
 
 1. Create a component in `src/tools/<category>/` that default-exports a React component.
