@@ -6,7 +6,7 @@ import { PDF_META } from '../../tools/meta/pdf';
 const extraTools = Object.fromEntries(
   [...IMAGE_META, ...PDF_META].map((meta) => [
     meta.id,
-    { title: meta.title, summary: meta.summary, description: `. Runs entirely in your browser; your files are never uploaded.` },
+    { title: meta.title, summary: meta.summary, description: `${meta.summary}. Runs entirely in your browser; your files are never uploaded.` },
   ]),
 );
 

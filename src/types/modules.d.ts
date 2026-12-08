@@ -1,3 +1,8 @@
+declare module '*?worker&inline' {
+  const InlineWorker: { new (): Worker };
+  export default InlineWorker;
+}
+
 declare module 'gifenc' {
   export type Palette = number[][];
   export function GIFEncoder(): {

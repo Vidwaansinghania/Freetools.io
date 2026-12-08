@@ -158,6 +158,7 @@ describe('registry integrity', () => {
     for (const meta of EXTRA_META) {
       expect(ENGINES[meta.engine], meta.id).toBeDefined();
       expect(LOCALES.en.tools[meta.id]?.title.length, meta.id).toBeGreaterThan(0);
+      expect(LOCALES.en.tools[meta.id]?.description.startsWith(meta.summary), meta.id).toBe(true);
     }
     expect(TOOLS.length).toBeGreaterThan(33);
   });

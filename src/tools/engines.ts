@@ -26,4 +26,19 @@ export const ENGINES: Record<string, Engine> = {
   placeholder: lazy(() => import('./images/PlaceholderTool')),
   generator: lazy(() => import('./images/GeneratorTool')),
   webcam: lazy(() => import('./images/WebcamTool')),
+
+  // PDF
+  pdfRender: lazy(() => import('./pdf/PdfRenderTool')),
+  pdfViewer: lazy(() => import('./pdf/PdfViewerTool')),
+  pdfStudio: lazy(() => import('./pdf/PdfStudioTool')),
+  pdfOrganizer: lazy(() => import('./pdf/PdfOrganizerTool')),
+  pdfStamp: lazy(() => import('./pdf/PdfStampTool')),
+  pdfLayout: lazy(() => import('./pdf/PdfLayoutTool')),
+  pdfInspect: lazy(() => import('./pdf/PdfInspectTool')),
+  pdfText: lazy(() => import('./pdf/PdfTextTool')),
+  pdfSecurity: lazy(() => import('./pdf/PdfSecurityTool')),
+  pdfShrink: lazy(() => import('./pdf/PdfShrinkTool')),
+  pdfMarkup: lazy(() => import('./pdf/PdfMarkupTool')),
+  pdfCompare: lazy(() => import('./pdf/PdfCompareTool')),
+  pdfCreate: lazy(() => import('./pdf/PdfCreateTool')),
 };

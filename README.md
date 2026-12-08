@@ -4,12 +4,12 @@ Free browser tools that run on your device. PDFs, images, code, data, text, desi
 
 ## Tools
 
-112 tools in 9 categories. The Images category has 79 of them.
+167 tools in 9 categories, most of them for images and PDFs.
 
 | Category | Tools |
 |---|---|
-| Images | Converter and compressor, resize, crop and batch tools, 25 filters and effects, text and watermark, mockups and frames, stitch and split, GIF maker and frame extractor, favicon and app icons, background removal, blur and redact, EXIF viewer and remover, palette and color extractor, generators, webcam photo, SVG to PNG, image to Base64 |
-| PDF | Merge, split and extract pages, rotate pages, images to PDF |
+| Images | Converter and compressor, resize, crop and batch tools, 25 filters and effects, text and watermark, mockups and frames, stitch and split, GIF maker and frame extractor, favicon and app icons, background removal, blur and redact, EXIF viewer and remover, palette and color extractor, generators, webcam photo, SVG to PNG, image to Base64, PDF to images, extract PDF images |
+| PDF | Merge, split, organize and reorder pages; edit, annotate, sign and secure redaction; watermark, page numbers, header and footer, Bates numbering; crop, resize, margins, N-up and booklet; compress; protect, unlock and permissions; convert to and from images, text, Markdown, HTML and Word; viewer, compare and inspectors |
 | Developer | JSON formatter and validator, JWT decoder, regex tester, Base64/URL/HTML codec, cron parser, Unix timestamp converter |
 | Data | CSV to JSON, YAML to JSON, number base converter, text diff |
 | Text | Word and frequency counter, case converter, line cleaner, Markdown preview |
@@ -50,4 +50,4 @@ MIT. The code started from [jellykit-i18n](https://github.com/paipiange/jellykit
 
 ## Privacy
 
-Nothing leaves your browser. The page sets a Content Security Policy with `connect-src 'none'`, so the browser itself blocks any network request the code might try to make. The only things stored are your theme, favorites and recent tools, in your own browser's local storage.
+Nothing leaves your browser. The page sets a Content Security Policy with `connect-src 'none'`, so the browser itself blocks any network request the code might try to make. This also covers the PDF engine (pdf.js), whose background worker is built into the page so that it follows the same rule. The only things stored are your theme, favorites and recent tools, in your own browser's local storage.
