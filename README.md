@@ -1,5 +1,9 @@
 # Freetools.io
 
+![Freetools.io home page with 167 tools, then the JSON formatter with input and formatted output](docs/demo.gif)
+
+<sub>The [live site](https://vidwaansinghania.github.io/Freetools.io/): the tool list, then the JSON formatter.</sub>
+
 Free browser tools that run on your device. PDFs, images, code, data, text, design, security and files, with no sign-up and no uploads. Everything is processed in browser memory.
 
 ## Tools
