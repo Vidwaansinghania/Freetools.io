@@ -1,0 +1,12 @@
+import{r as a,j as e}from"./index-qGB72ggy.js";import{c as g}from"./text-diff-Cmu5YOFQ.js";import"./vendor-react-BpaniaUk.js";const f=`const config = {
+  theme: "light",
+  lang: "en",
+  uploads: false,
+  tools: 24
+};`,j=`const config = {
+  theme: "dark",
+  lang: "en",
+  offline: true,
+  uploads: false,
+  tools: 33
+};`;function b(){const[t,o]=a.useState(f),[n,i]=a.useState(j),[r,d]=a.useState(!1),[c,x]=a.useState(!1),l=a.useMemo(()=>g(t,n,{ignoreWhitespace:r,ignoreCase:c}),[t,n,r,c]),p=l.filter(s=>s.type==="add").length,h=l.filter(s=>s.type==="remove").length;return e.jsxs("div",{className:"space-y-4",children:[e.jsxs("div",{className:"flex flex-wrap items-center gap-4",children:[e.jsxs("label",{className:"inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold",children:[e.jsx("input",{type:"checkbox",checked:r,onChange:s=>d(s.target.checked)}),e.jsx("span",{children:"Ignore whitespace"})]}),e.jsxs("label",{className:"inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold",children:[e.jsx("input",{type:"checkbox",checked:c,onChange:s=>x(s.target.checked)}),e.jsx("span",{children:"Ignore case"})]}),e.jsxs("div",{className:"ml-auto flex gap-2",children:[e.jsxs("span",{className:"jk-badge text-[var(--success)]",children:["+",p]}),e.jsxs("span",{className:"jk-badge text-[var(--danger)]",children:["-",h]})]})]}),e.jsxs("div",{className:"grid gap-4 lg:grid-cols-2",children:[e.jsxs("div",{className:"space-y-1.5",children:[e.jsx("label",{className:"jk-label",children:"Original"}),e.jsx("textarea",{rows:8,value:t,onChange:s=>o(s.target.value),className:"jk-textarea"})]}),e.jsxs("div",{className:"space-y-1.5",children:[e.jsx("label",{className:"jk-label",children:"Modified"}),e.jsx("textarea",{rows:8,value:n,onChange:s=>i(s.target.value),className:"jk-textarea"})]})]}),e.jsx("div",{className:"overflow-x-auto rounded-lg border border-[var(--ink)] bg-[var(--field)] font-mono text-xs",children:l.map((s,m)=>e.jsxs("div",{className:`flex border-b border-[var(--line-soft)] px-3 py-1 whitespace-pre ${s.type==="add"?"bg-[var(--success-soft)] text-[var(--success)]":s.type==="remove"?"bg-[var(--danger-soft)] text-[var(--danger)]":""}`,children:[e.jsx("span",{className:"w-8 shrink-0 select-none opacity-60",children:s.oldLine??""}),e.jsx("span",{className:"w-8 shrink-0 select-none opacity-60",children:s.newLine??""}),e.jsx("span",{className:"w-5 shrink-0 font-bold select-none",children:s.type==="add"?"+":s.type==="remove"?"-":" "}),e.jsx("span",{className:"flex-1",children:s.text})]},m))})]})}export{b as default};
