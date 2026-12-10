@@ -43,11 +43,11 @@ export function FileDropZone({ accept, multiple = false, onFiles, hint }: FileDr
       onDrop={handleDrop}
       className="jk-dropzone flex cursor-pointer flex-col items-center justify-center gap-2 px-6 py-10 text-center"
     >
-      <div className="flex size-12 items-center justify-center rounded-lg border border-[var(--ink)] bg-[var(--surface)] shadow-[var(--sh-sm)]">
-        <Upload className="size-5" />
+      <div className="as-icon-box !size-12">
+        <Upload className="size-5" strokeWidth={1.25} />
       </div>
-      <p className="text-[15px] font-bold">{t.common.dropFilesHere}</p>
-      <p className="text-xs text-[var(--ink-3)]">{hint ?? t.common.orClickToSelect}</p>
+      <p className="as-heading-sm mt-2 !text-[18px]">{t.common.dropFilesHere}</p>
+      <p className="text-[13px] text-[var(--ink-3)]">{hint ?? t.common.orClickToSelect}</p>
       <input
         ref={inputRef}
         type="file"

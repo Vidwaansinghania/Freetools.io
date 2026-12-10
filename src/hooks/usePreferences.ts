@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_KEY = 'freetools-theme';
+// New key for the Aston theme, so the old auto-saved McLaren choice doesn't carry over.
+const THEME_KEY = 'freetools-theme-aston';
 const FAV_KEY = 'freetools-favorites';
 const RECENT_KEY = 'freetools-recent';
 const MAX_RECENT = 12;
@@ -25,10 +26,8 @@ function readInitialTheme(): ThemeMode {
   } catch {
     // ignore
   }
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
+  // The Aston theme is dark by default; light is opt-in through the toggle.
+  return 'dark';
 }
 
 export function useTheme() {
@@ -37,16 +36,19 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#101010' : '#f4f0e8');
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // ignore
-    }
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setThemeState((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   }, []);
 
   return { theme, toggleTheme };

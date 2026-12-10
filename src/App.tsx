@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sidebar, type ActiveRoute } from './components/Sidebar';
 import { Header } from './components/Header';
 import { SearchModal } from './components/SearchModal';
 import { HomeView } from './components/HomeView';
 import { ToolShell } from './components/ToolShell';
+import { SiteFooter } from './components/SiteFooter';
+import { ThemeSwitch } from './components/ThemeSwitch';
 import { useTheme, useToolCollections } from './hooks/usePreferences';
 import { useI18n } from './i18n';
 import { CATEGORIES, getToolById } from './tools/registry';
@@ -48,6 +50,8 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
   const navigate = useCallback(
     (next: ActiveRoute) => {
@@ -84,18 +88,34 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Each page starts at the top.
+  const routeKey = serializeRoute(route);
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [routeKey]);
+
+  // The header turns into a translucent material once content scrolls under it.
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el) return;
+    const onScroll = () => setScrolled(el.scrollTop > 8);
+    onScroll();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
+
   const currentTool = route.type === 'tool' ? getToolById(route.toolId) : undefined;
 
   const headerTitle =
     route.type === 'tool' && currentTool
-      ? t.tools[currentTool.id]?.title ?? currentTool.id
+      ? `${t.categories[currentTool.category].name} | ${t.tools[currentTool.id]?.title ?? currentTool.id}`
       : route.type === 'category'
         ? t.categories[route.category].name
         : route.type === 'favorites'
           ? t.nav.favorites
           : route.type === 'recent'
             ? t.nav.recent
-            : t.meta.appTagline;
+            : t.nav.allTools;
 
   useEffect(() => {
     document.title =
@@ -117,39 +137,42 @@ export default function App() {
         recentCount={recent.length}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <main id="main" ref={mainRef} className="relative min-w-0 flex-1 overflow-y-auto">
         <Header
           title={headerTitle}
-          theme={theme}
-          onToggleTheme={toggleTheme}
+          scrolled={scrolled}
+          menuOpen={mobileMenuOpen}
           onOpenSearch={() => setSearchOpen(true)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
-        <main id="main" className="flex-1 overflow-y-auto">
-          {route.type === 'tool' && currentTool ? (
-            <ToolShell
-              tool={currentTool}
-              isFavorite={favorites.includes(currentTool.id)}
-              onToggleFavorite={() => toggleFavorite(currentTool.id)}
-              onBackHome={() => navigate({ type: 'home' })}
-            />
-          ) : (
-            <HomeView
-              mode={route.type === 'tool' ? 'home' : route.type}
-              selectedCategory={route.type === 'category' ? route.category : undefined}
-              favorites={favorites}
-              recent={recent}
-              onSelectTool={(toolId) => navigate({ type: 'tool', toolId })}
-              onToggleFavorite={toggleFavorite}
-              onSelectCategory={(category) =>
-                navigate(category ? { type: 'category', category } : { type: 'home' })
-              }
-              onClearRecent={clearRecent}
-            />
-          )}
-        </main>
-      </div>
+        {route.type === 'tool' && currentTool ? (
+          <ToolShell
+            tool={currentTool}
+            isFavorite={favorites.includes(currentTool.id)}
+            onToggleFavorite={() => toggleFavorite(currentTool.id)}
+            onOpenCategory={(category) => navigate({ type: 'category', category })}
+            onSelectTool={(toolId) => navigate({ type: 'tool', toolId })}
+          />
+        ) : (
+          <HomeView
+            mode={route.type === 'tool' ? 'home' : route.type}
+            selectedCategory={route.type === 'category' ? route.category : undefined}
+            favorites={favorites}
+            recent={recent}
+            onSelectTool={(toolId) => navigate({ type: 'tool', toolId })}
+            onToggleFavorite={toggleFavorite}
+            onSelectCategory={(category) =>
+              navigate(category ? { type: 'category', category } : { type: 'home' })
+            }
+            onClearRecent={clearRecent}
+          />
+        )}
+
+        <SiteFooter onNavigate={navigate} />
+      </main>
+
+      <ThemeSwitch theme={theme} onToggle={toggleTheme} />
 
       <SearchModal
         open={searchOpen}

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Search, Star, Trash2 } from 'lucide-react';
+import { Search, Trash2 } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../tools/registry';
 import { filterTools } from '../lib/search';
 import { useI18n } from '../i18n';
 import type { CategoryId, ToolDefinition } from '../types/tool';
+import { Arrow } from './BrandMark';
+import { ToolRow } from './ToolRow';
 
 interface HomeViewProps {
   mode: 'home' | 'category' | 'favorites' | 'recent';
@@ -15,6 +17,12 @@ interface HomeViewProps {
   onSelectCategory: (cat?: CategoryId) => void;
   onClearRecent: () => void;
 }
+
+/* Bands alternate so no two neighbours share a colour. */
+const BAND_TONES = ['tone-surface', 'tone-brand', 'tone-raised'] as const;
+const PREVIEW_COUNT = 6;
+
+const pad = (n: number) => String(n).padStart(2, '0');
 
 export function HomeView({
   mode,
@@ -43,269 +51,229 @@ export function HomeView({
 
   const featuredTools = useMemo(() => TOOLS.filter((tool) => tool.featured), []);
 
-  const renderCard = (tool: ToolDefinition) => {
-    const Icon = tool.icon;
-    const cat = CATEGORIES.find((c) => c.id === tool.category);
-    const meta = t.tools[tool.id];
-    const isFav = favorites.includes(tool.id);
+  const row = (tool: ToolDefinition, showCategory = false) => (
+    <ToolRow
+      key={tool.id}
+      tool={tool}
+      isFavorite={favorites.includes(tool.id)}
+      showCategory={showCategory}
+      onSelect={onSelectTool}
+      onToggleFavorite={onToggleFavorite}
+    />
+  );
+
+  /* ---------- Category, favorites and recent pages ---------- */
+  if (mode !== 'home') {
+    const cat = mode === 'category' && selectedCategory ? CATEGORIES.find((c) => c.id === selectedCategory) : undefined;
+    const Icon = cat?.icon;
+    const kickerLabel =
+      mode === 'category' && selectedCategory ? 'Category' : mode === 'favorites' ? t.nav.favorites : t.nav.recent;
+    const kicker = `${kickerLabel} | ${filteredTools.length} ${t.home.toolCountSuffix}`;
+    const title =
+      mode === 'category' && selectedCategory
+        ? t.categories[selectedCategory].name
+        : mode === 'favorites'
+          ? t.home.favoritesTitle
+          : t.home.recentTitle;
+    const description =
+      mode === 'category' && selectedCategory ? t.categories[selectedCategory].description : undefined;
 
     return (
-      <div
-        key={tool.id}
-        data-cat={tool.category}
-        className="jk-card jk-press group relative flex flex-col justify-between p-4"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => onSelectTool(tool.id)}
-            className="flex flex-1 items-start gap-3 text-left"
-          >
-            <span
-              className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[var(--ink)] text-[#111] shadow-[var(--sh-sm)]"
-              style={{ background: cat?.colorVar ?? 'var(--yellow)' }}
-            >
-              <Icon className="size-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-[15px] leading-snug font-bold tracking-tight group-hover:underline">
-                {meta?.title ?? tool.id}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-3)]">{meta?.summary}</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onToggleFavorite(tool.id)}
-            aria-label={isFav ? t.common.removeFavorite : t.common.addFavorite}
-            className="flex size-7 shrink-0 items-center justify-center rounded-md border border-transparent hover:border-[var(--ink)] hover:bg-[var(--hover)]"
-          >
-            <Star
-              className={`size-4 ${isFav ? 'fill-[var(--yellow)] text-[var(--ink)]' : 'text-[var(--ink-3)]'}`}
-            />
-          </button>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--line-soft)] pt-2.5">
-          <span className="font-mono text-[11px] font-bold text-[var(--ink-3)]">
-            {t.categories[tool.category].name}
-          </span>
-          <button
-            type="button"
-            onClick={() => onSelectTool(tool.id)}
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink)]"
-          >
-            <span>{tool.id}</span>
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </div>
-      </div>
-    );
-  };
-
-  return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-      {mode === 'home' && (
-        <section className="jk-card relative overflow-hidden bg-[var(--surface)] p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--ink)] bg-[var(--yellow)] px-3 py-1 font-mono text-[11px] font-bold text-[#111]">
-                {t.home.heroEyebrow}
+      <>
+        <section className="tone-surface">
+          <div className="as-wrap pt-10 pb-14 lg:pt-16 lg:pb-20">
+            <button type="button" onClick={() => onSelectCategory(undefined)} className="as-cta mb-10 lg:mb-14">
+              <Arrow back />
+              {t.nav.allTools}
+            </button>
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-[735px]">
+                <div className="as-kicker">{kicker}</div>
+                <h1 className="as-display-hero mt-10 lg:mt-[60px]">{title}</h1>
+                {description && <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{description}</p>}
               </div>
-              <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">
-                {t.home.heroTitle}
-              </h1>
-              <p className="text-sm leading-relaxed text-[var(--ink-2)] sm:text-[15px]">
-                {t.home.heroSubtitle}
-              </p>
-            </div>
-
-            <div className="grid shrink-0 grid-cols-3 gap-2.5">
-              <div className="jk-card-flat bg-[var(--paper)] px-3.5 py-2.5 text-center">
-                <div className="font-mono text-xl font-bold">{TOOLS.length}</div>
-                <div className="jk-label mt-0.5">{t.home.statsTools}</div>
-              </div>
-              <div className="jk-card-flat bg-[var(--paper)] px-3.5 py-2.5 text-center">
-                <div className="font-mono text-xl font-bold">{CATEGORIES.length}</div>
-                <div className="jk-label mt-0.5">{t.home.statsCategories}</div>
-              </div>
-              <div className="jk-card-flat bg-[var(--acid)] px-3.5 py-2.5 text-center text-[#111]">
-                <div className="font-mono text-sm leading-7 font-bold">{t.home.statsPrivacyValue}</div>
-                <div className="font-mono text-[10px] font-bold uppercase opacity-80">{t.home.statsPrivacy}</div>
-              </div>
+              {Icon && (
+                <span className="hidden size-24 shrink-0 items-center justify-center border border-[var(--line-soft)] text-[var(--accent)] lg:flex">
+                  <Icon className="size-10" strokeWidth={1} />
+                </span>
+              )}
+              {mode === 'recent' && recent.length > 0 && (
+                <button type="button" onClick={onClearRecent} className="jk-btn self-start lg:self-end">
+                  <Trash2 className="size-3.5" strokeWidth={1.5} />
+                  <span>{t.home.clearRecent}</span>
+                </button>
+              )}
             </div>
           </div>
+        </section>
 
-          <div className="mt-6 flex items-center gap-2.5 rounded-lg border border-[var(--ink)] bg-[var(--field)] px-3.5 py-2.5 shadow-[var(--sh-sm)]">
-            <Search className="size-4 shrink-0 text-[var(--ink-3)]" />
-            <input
-              type="text"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              placeholder={t.home.searchHint}
-              className="w-full bg-transparent text-sm font-medium outline-none"
-            />
-            {searchText && (
-              <button
-                type="button"
-                onClick={() => setSearchText('')}
-                className="font-mono text-xs font-bold text-[var(--ink-3)] hover:text-[var(--ink)]"
-              >
-                {t.common.clear}
-              </button>
+        <section className="tone-raised">
+          <div className="as-wrap as-band">
+            {filteredTools.length > 0 ? (
+              <div className="as-grid as-grid-3">{filteredTools.map((tool) => row(tool, mode !== 'category'))}</div>
+            ) : (
+              <p className="as-standfirst max-w-[620px] text-[var(--ink-2)]">
+                {mode === 'favorites' ? t.home.emptyFavorites : mode === 'recent' ? t.home.emptyRecent : t.home.emptySearchTitle}
+              </p>
             )}
           </div>
+        </section>
+      </>
+    );
+  }
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectCategory(undefined)}
-              className="jk-badge cursor-pointer bg-[var(--ink)] text-[var(--paper)]"
-            >
-              {t.home.allCategoryFilter} ({TOOLS.length})
-            </button>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => onSelectCategory(cat.id)}
-                className="jk-badge cursor-pointer transition-transform hover:-translate-y-0.5"
-              >
-                <span
-                  className="size-2.5 rounded-xs border border-[var(--ink)]"
-                  style={{ background: cat.colorVar }}
+  /* ---------- Home ---------- */
+  const searching = searchText.trim().length > 0;
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="tone-surface">
+        <div className="as-wrap pt-10 pb-16 lg:pt-12 lg:pb-[115px]">
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+            <div className="flex flex-col justify-end">
+              <div className="as-kicker">{t.home.heroEyebrow}</div>
+              <h1 className="as-display-hero mt-10 max-w-[735px] lg:mt-[60px]">{t.home.heroTitle}</h1>
+              <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{t.home.heroSubtitle}</p>
+
+              <label className="mt-10 flex items-center gap-3 border-b border-[var(--line-mid)] pb-3 transition-colors duration-300 focus-within:border-[var(--accent)] lg:mt-14">
+                <Search className="size-5 shrink-0 text-[var(--accent)]" strokeWidth={1.25} />
+                <span className="sr-only">{t.nav.searchPlaceholder}</span>
+                <input
+                  type="search"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder={t.home.searchHint}
+                  className="w-full min-w-0 bg-transparent text-[16px] leading-[24px] text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)] lg:text-[18px]"
                 />
-                <span>{t.categories[cat.id].name}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {mode === 'category' && selectedCategory && (
-        <section
-          data-cat={selectedCategory}
-          className="jk-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center"
-        >
-          <div className="flex items-center gap-4">
-            <span
-              className="flex size-12 items-center justify-center rounded-lg border border-[var(--ink)] text-[#111] shadow-[var(--sh-sm)]"
-              style={{ background: CATEGORIES.find((c) => c.id === selectedCategory)?.colorVar }}
-            >
-              {(() => {
-                const Icon = CATEGORIES.find((c) => c.id === selectedCategory)!.icon;
-                return <Icon className="size-6" />;
-              })()}
-            </span>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">{t.categories[selectedCategory].name}</h1>
-              <p className="text-sm text-[var(--ink-2)]">{t.categories[selectedCategory].description}</p>
+                {searchText && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchText('')}
+                    className="shrink-0 text-[12px] tracking-[1px] text-[var(--ink-3)] uppercase hover:text-[var(--ink)]"
+                  >
+                    {t.common.clear}
+                  </button>
+                )}
+              </label>
             </div>
-          </div>
-          <span className="jk-badge self-start sm:self-center">
-            {filteredTools.length} {t.home.toolCountSuffix}
-          </span>
-        </section>
-      )}
 
-      {mode === 'favorites' && (
-        <section className="jk-card flex items-center justify-between p-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">{t.home.favoritesTitle}</h1>
-            <p className="mt-1 text-sm text-[var(--ink-3)]">
-              {favorites.length} {t.home.toolCountSuffix}
-            </p>
-          </div>
-        </section>
-      )}
-
-      {mode === 'recent' && (
-        <section className="jk-card flex items-center justify-between p-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">{t.home.recentTitle}</h1>
-            <p className="mt-1 text-sm text-[var(--ink-3)]">
-              {recent.length} {t.home.toolCountSuffix}
-            </p>
-          </div>
-          {recent.length > 0 && (
-            <button type="button" onClick={onClearRecent} className="jk-btn text-xs">
-              <Trash2 className="size-3.5" />
-              <span>{t.home.clearRecent}</span>
-            </button>
-          )}
-        </section>
-      )}
-
-      {mode === 'home' && !searchText && (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold tracking-tight uppercase">{t.home.featuredTitle}</h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{featuredTools.map(renderCard)}</div>
-        </section>
-      )}
-
-      {mode === 'home' && !searchText ? (
-        <div className="space-y-8">
-          {CATEGORIES.map((cat) => {
-            const catTools = TOOLS.filter((tool) => tool.category === cat.id);
-            return (
-              <section key={cat.id} className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="size-3.5 rounded-[3px] border border-[var(--ink)]"
-                      style={{ background: cat.colorVar }}
-                    />
-                    <h2 className="text-base font-bold tracking-tight">{t.categories[cat.id].name}</h2>
-                    <span className="hidden text-xs text-[var(--ink-3)] sm:inline">
-                      — {t.categories[cat.id].description}
+            {/* Category index */}
+            <nav aria-label={t.nav.categories} className="self-end">
+              <div className="as-kicker mb-4">{t.nav.categories}</div>
+              <div className="border-t border-[var(--line-soft)]">
+                {CATEGORIES.map((cat, i) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => onSelectCategory(cat.id)}
+                    className="as-row w-full !items-center !gap-4 !py-3"
+                  >
+                    <span className="w-6 text-[12px] text-[var(--ink-3)] tabular-nums">{pad(i + 1)}</span>
+                    <span className="flex-1 text-[15px]">{t.categories[cat.id].name}</span>
+                    <span className="text-[12px] text-[var(--ink-3)] tabular-nums">
+                      {TOOLS.filter((x) => x.category === cat.id).length}
                     </span>
-                  </div>
-                  <span className="font-mono text-xs font-bold text-[var(--ink-3)]">
-                    {catTools.length} {t.home.toolCountSuffix}
-                  </span>
+                    <Arrow />
+                  </button>
+                ))}
+              </div>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      {searching ? (
+        <section className="tone-raised" aria-live="polite">
+          <div className="as-wrap as-band">
+            <div className="as-kicker">
+              {filteredTools.length} {t.home.toolCountSuffix}
+            </div>
+            {filteredTools.length > 0 ? (
+              <div className="as-grid as-grid-3 mt-8">{filteredTools.map((tool) => row(tool, true))}</div>
+            ) : (
+              <div className="mt-8 max-w-[620px]">
+                <h2 className="as-display-section">{t.home.emptySearchTitle}</h2>
+                <p className="as-standfirst mt-2.5 text-[var(--ink-2)]">{t.home.emptySearchDesc}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <>
+          {/* Figures band */}
+          <section className="tone-brand">
+            <div className="as-wrap grid grid-cols-3 gap-6 py-12 lg:py-16">
+              {[
+                { n: String(TOOLS.length), label: t.home.statsTools },
+                { n: pad(CATEGORIES.length), label: t.home.statsCategories },
+                { n: '0', label: 'Uploads' },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div className="as-numeral text-[var(--accent)]">{s.n}</div>
+                  <div className="as-stat-label mt-1">{s.label}</div>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{catTools.map(renderCard)}</div>
+              ))}
+            </div>
+          </section>
+
+          {/* Featured */}
+          <section className="tone-raised">
+            <div className="as-wrap as-band">
+              <div className="as-kicker">Explore</div>
+              <h2 className="as-display-section mt-10 lg:mt-[60px]">{t.home.featuredTitle}</h2>
+              <div className="as-grid as-grid-3 mt-10">{featuredTools.map((tool) => row(tool, true))}</div>
+            </div>
+          </section>
+
+          {/* One band per category, text half alternating sides */}
+          {CATEGORIES.map((cat, i) => {
+            const catTools = TOOLS.filter((tool) => tool.category === cat.id);
+            const flip = i % 2 === 1;
+            return (
+              <section key={cat.id} className={BAND_TONES[i % BAND_TONES.length]} data-cat={cat.id}>
+                <div className="as-wrap as-band as-band-tall">
+                  <div
+                    className={`grid gap-10 lg:gap-16 xl:gap-20 ${
+                      flip
+                        ? 'lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]'
+                        : 'lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]'
+                    }`}
+                  >
+                    <div className={`flex flex-col ${flip ? 'lg:order-2' : ''}`}>
+                      <div className="as-kicker">
+                        {pad(i + 1)} | {catTools.length} {t.home.toolCountSuffix}
+                      </div>
+                      <h2 className="as-display-section mt-10 lg:mt-[60px]">{t.categories[cat.id].name}</h2>
+                      <p className="mt-2.5 max-w-[470px] text-[16px] leading-[24px] text-[var(--ink-2)]">
+                        {t.categories[cat.id].description}
+                      </p>
+                      <button type="button" onClick={() => onSelectCategory(cat.id)} className="as-cta mt-10 self-start lg:mt-5">
+                        Explore all
+                        <Arrow />
+                      </button>
+                    </div>
+                    <div className={`as-grid as-grid-2 self-start ${flip ? 'lg:order-1' : ''}`}>
+                      {catTools.slice(0, PREVIEW_COUNT).map((tool) => row(tool))}
+                    </div>
+                  </div>
+                </div>
               </section>
             );
           })}
-        </div>
-      ) : filteredTools.length > 0 ? (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTools.map(renderCard)}
-        </section>
-      ) : (
-        <section className="jk-card-flat p-10 text-center">
-          <h3 className="text-base font-bold">
-            {mode === 'favorites'
-              ? t.home.emptyFavorites
-              : mode === 'recent'
-                ? t.home.emptyRecent
-                : t.home.emptySearchTitle}
-          </h3>
-          {mode !== 'favorites' && mode !== 'recent' && (
-            <p className="mt-1.5 text-sm text-[var(--ink-3)]">{t.home.emptySearchDesc}</p>
-          )}
-        </section>
-      )}
 
-      <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t-2 border-[var(--line-soft)] pt-4 pb-6 text-center text-xs text-[var(--ink-3)]">
-        <span>{t.home.footerNote}</span>
-        <span aria-hidden="true">·</span>
-        <span>
-          Inspired by{' '}
-          <a
-            href="https://jellykit.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-[var(--ink)] underline decoration-2 underline-offset-2"
-          >
-            Jellykit.org
-          </a>
-        </span>
-      </footer>
-    </div>
+          {/* The one lime band */}
+          <section className="tone-accent">
+            <div className="as-wrap as-band">
+              <div className="max-w-[735px]">
+                <div className="as-kicker">{t.home.statsPrivacy} | {t.home.statsPrivacyValue}</div>
+                <h2 className="as-display-section mt-10 lg:mt-[60px]">Nothing you open here leaves your device</h2>
+                <p className="mt-2.5 max-w-[620px] text-[16px] leading-[24px]">{t.home.footerNote}</p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+    </>
   );
 }

@@ -1,11 +1,33 @@
-export function BrandMark({ size = 26 }: { size?: number }) {
+/** Aston ships no logo: the name is set in type, in the driver-first style. */
+export function BrandMark({ className = '' }: { className?: string }) {
+  return <span className={`as-wordmark whitespace-nowrap ${className}`}>Freetools.io</span>;
+}
+
+/** Thin right arrow that follows CTAs (1.25px stroke, square caps). */
+export function Arrow({ className = '', back = false }: { className?: string; back?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
-      <rect x="1" y="1" width="22" height="22" fill="#000000" />
-      <rect x="3" y="3" width="8" height="8" fill="#ff8000" />
-      <rect x="13" y="3" width="8" height="8" fill="#ffffff" />
-      <rect x="3" y="13" width="8" height="8" fill="#c9c9c9" />
-      <rect x="13" y="13" width="8" height="8" fill="#ff8000" />
+    <svg
+      width="18"
+      height="12"
+      viewBox="0 0 18 12"
+      fill="none"
+      aria-hidden="true"
+      className={`as-arrow ${back ? 'as-arrow-back rotate-180' : ''} shrink-0 ${className}`}
+    >
+      <path d="M0 6h16.5M11.5 1l5 5-5 5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+/** Three-line menu glyph that turns into a cross. */
+export function MenuGlyph({ open = false }: { open?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      {open ? (
+        <path d="M2.5 2.5l11 11M13.5 2.5l-11 11" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      ) : (
+        <path d="M1 3.5h14M1 8h14M1 12.5h14" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      )}
     </svg>
   );
 }

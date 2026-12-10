@@ -1,12 +1,6 @@
-import {
-  Clock,
-  Home,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Star,
-  X,
-} from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { useEffect, useRef } from 'react';
+import { Clock, LayoutGrid, PanelLeftClose, PanelLeftOpen, Star } from 'lucide-react';
+import { BrandMark, MenuGlyph } from './BrandMark';
 import { CATEGORIES, TOOLS } from '../tools/registry';
 import { useI18n } from '../i18n';
 import type { CategoryId } from '../types/tool';
@@ -40,6 +34,8 @@ export function Sidebar({
   recentCount,
 }: SidebarProps) {
   const { t } = useI18n();
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   const categoryCounts = CATEGORIES.reduce<Record<CategoryId, number>>((acc, c) => {
     acc[c.id] = TOOLS.filter((tool) => tool.category === c.id).length;
@@ -53,144 +49,114 @@ export function Sidebar({
         ? TOOLS.find((x) => x.id === route.toolId)?.category
         : undefined;
 
-  const navItemClass = (active: boolean) =>
-    `flex w-full items-center gap-2.5 rounded-md border px-2.5 py-2 text-left text-[13px] font-bold transition-colors ${
-      active
-        ? 'border-[var(--ink)] bg-[var(--surface)] shadow-[var(--sh-sm)] text-[var(--ink)]'
-        : 'border-transparent text-[var(--ink-2)] hover:border-[var(--ink)] hover:bg-[var(--hover)]'
+  // Drawer: Escape closes it, focus moves in on open and back out on close.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const id = window.setTimeout(() => closeRef.current?.focus(), 50);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseMobile();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener('keydown', onKey);
+      previous?.focus?.();
+    };
+  }, [mobileOpen, onCloseMobile]);
+
+  useEffect(() => {
+    const el = drawerRef.current;
+    if (!el) return;
+    if (mobileOpen) el.removeAttribute('inert');
+    else el.setAttribute('inert', '');
+  }, [mobileOpen]);
+
+  const go = (next: ActiveRoute, isMobile: boolean) => {
+    onNavigate(next);
+    if (isMobile) onCloseMobile();
+  };
+
+  /* ---------- Desktop rail ---------- */
+  const railItem = (active: boolean) =>
+    `group flex w-full items-center gap-3 px-3 py-2 text-left text-[14px] leading-[20px] transition-colors duration-300 ${
+      active ? 'bg-[var(--control-fill)] text-[var(--ink)]' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
     }`;
 
-  const renderBody = (isMobile: boolean) => (
-    <div className="flex h-full flex-col">
-      <div className="flex h-[var(--header-height)] shrink-0 items-center border-b border-[var(--line-soft)] px-3.5">
+  const countCls = (active: boolean) =>
+    `ml-auto text-[12px] tabular-nums ${active ? 'text-[var(--accent)]' : 'text-[var(--ink-3)]'}`;
+
+  const showText = !collapsed;
+
+  const rail = (
+    <aside
+      aria-label="Main navigation"
+      className={`tone-raised relative z-10 hidden h-full shrink-0 flex-col border-e border-[var(--line-soft)] transition-[width] duration-300 lg:flex ${
+        collapsed ? 'w-[68px]' : 'w-[var(--sidebar-width)]'
+      }`}
+    >
+      <div className="flex h-[var(--header-height)] shrink-0 items-center gap-2 px-5">
+        {showText && (
+          <button type="button" onClick={() => go({ type: 'home' }, false)} className="min-w-0 text-left">
+            <BrandMark />
+          </button>
+        )}
         <button
           type="button"
-          onClick={() => {
-            onNavigate({ type: 'home' });
-            if (isMobile) onCloseMobile();
-          }}
-          className="flex items-center gap-2.5 overflow-hidden text-left"
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+          className={`flex size-8 items-center justify-center text-[var(--ink-3)] hover:text-[var(--ink)] ${showText ? 'ml-auto' : 'mx-auto'}`}
         >
-          <BrandMark size={26} />
-          {(!collapsed || isMobile) && (
-            <span className="truncate text-[17px] leading-none font-bold tracking-[-0.04em] uppercase">
-              Freetools.io
-            </span>
-          )}
+          {collapsed ? <PanelLeftOpen className="size-4" strokeWidth={1.25} /> : <PanelLeftClose className="size-4" strokeWidth={1.25} />}
         </button>
-
-        <div className="ml-auto">
-          {isMobile ? (
-            <button
-              type="button"
-              onClick={onCloseMobile}
-              aria-label={t.nav.closeMenu}
-              className="flex size-8 items-center justify-center rounded-md border border-transparent hover:border-[var(--ink)]"
-            >
-              <X className="size-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
-              className="flex size-8 items-center justify-center rounded-md border border-transparent hover:border-[var(--ink)]"
-            >
-              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
-            </button>
-          )}
-        </div>
       </div>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ type: 'home' });
-              if (isMobile) onCloseMobile();
-            }}
-            className={navItemClass(route.type === 'home')}
-            title={t.nav.home}
-          >
-            <Home className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.home}</span>
-                <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{TOOLS.length}</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ type: 'favorites' });
-              if (isMobile) onCloseMobile();
-            }}
-            className={navItemClass(route.type === 'favorites')}
-            title={t.nav.favorites}
-          >
-            <Star className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.favorites}</span>
-                {favoritesCount > 0 && (
-                  <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{favoritesCount}</span>
-                )}
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ type: 'recent' });
-              if (isMobile) onCloseMobile();
-            }}
-            className={navItemClass(route.type === 'recent')}
-            title={t.nav.recent}
-          >
-            <Clock className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.recent}</span>
-                {recentCount > 0 && (
-                  <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{recentCount}</span>
-                )}
-              </>
-            )}
-          </button>
+      <nav className="flex-1 space-y-8 overflow-y-auto px-3 pt-4 pb-6">
+        <div className="space-y-0.5">
+          {[
+            { r: { type: 'home' } as ActiveRoute, active: route.type === 'home', Icon: LayoutGrid, label: t.nav.allTools, count: TOOLS.length },
+            { r: { type: 'favorites' } as ActiveRoute, active: route.type === 'favorites', Icon: Star, label: t.nav.favorites, count: favoritesCount },
+            { r: { type: 'recent' } as ActiveRoute, active: route.type === 'recent', Icon: Clock, label: t.nav.recent, count: recentCount },
+          ].map(({ r, active, Icon, label, count }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => go(r, false)}
+              className={railItem(active)}
+              title={label}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon className={`size-4 shrink-0 ${active ? 'text-[var(--accent)]' : ''}`} strokeWidth={1.25} />
+              {showText && (
+                <>
+                  <span className="truncate">{label}</span>
+                  {count > 0 && <span className={countCls(active)}>{count}</span>}
+                </>
+              )}
+            </button>
+          ))}
         </div>
 
         <div>
-          {(!collapsed || isMobile) && (
-            <div className="jk-label mb-2 px-2.5">{t.nav.categories}</div>
-          )}
-          <div className="space-y-1">
+          {showText && <div className="as-kicker mb-3 px-3 !text-[12px] !leading-[18px]">{t.nav.categories}</div>}
+          <div className="space-y-0.5">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.id;
+              const Icon = cat.icon;
               return (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => {
-                    onNavigate({ type: 'category', category: cat.id });
-                    if (isMobile) onCloseMobile();
-                  }}
-                  className={navItemClass(isActive)}
+                  onClick={() => go({ type: 'category', category: cat.id }, false)}
+                  className={railItem(isActive)}
                   title={t.categories[cat.id].name}
+                  aria-current={route.type === 'category' && isActive ? 'page' : undefined}
                 >
-                  <span
-                    className="size-3 shrink-0 rounded-[3px] border border-[var(--ink)]"
-                    style={{ background: cat.colorVar }}
-                  />
-                  {(!collapsed || isMobile) && (
+                  <Icon className={`size-4 shrink-0 ${isActive ? 'text-[var(--accent)]' : ''}`} strokeWidth={1.25} />
+                  {showText && (
                     <>
                       <span className="truncate">{t.categories[cat.id].name}</span>
-                      <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">
-                        {categoryCounts[cat.id]}
-                      </span>
+                      <span className={countCls(isActive)}>{categoryCounts[cat.id]}</span>
                     </>
                   )}
                 </button>
@@ -200,40 +166,94 @@ export function Sidebar({
         </div>
       </nav>
 
-      {(!collapsed || isMobile) && (
-        <div className="border-t border-[var(--line-soft)] bg-[var(--surface-2)] px-3.5 py-2.5">
-          <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[var(--ink-2)]">
-            <span className="inline-block size-2 rounded-full bg-[var(--success)]" />
+      {showText && (
+        <div className="border-t border-[var(--line-soft)] px-6 py-4">
+          <div className="flex items-center gap-2.5 text-[11px] tracking-[1px] text-[var(--ink-3)] uppercase">
+            <span className="inline-block size-1.5 bg-[var(--accent)]" />
             <span className="truncate">{t.nav.localBadge}</span>
           </div>
         </div>
       )}
+    </aside>
+  );
+
+  /* ---------- Mobile drawer: translucent, from the left ---------- */
+  const drawerLink = (active: boolean) =>
+    `as-nav-link flex w-full items-baseline gap-3 py-2.5 text-left text-[16px] leading-[18.4px] tracking-[1px] ${
+      active ? 'text-[var(--accent)]' : 'text-[var(--ink)]'
+    }`;
+
+  const drawer = (
+    <div className="lg:hidden">
+      <div
+        className="as-scrim fixed inset-0 z-40"
+        data-open={mobileOpen}
+        onClick={onCloseMobile}
+        aria-hidden="true"
+      />
+      <aside
+        ref={drawerRef}
+        aria-label="Main navigation"
+        aria-hidden={!mobileOpen}
+        data-open={mobileOpen}
+        className="as-drawer as-drawer-material as-on-dark fixed inset-y-0 left-0 z-50 flex w-[min(408px,88vw)] flex-col"
+      >
+        <div className="flex h-[var(--header-height)] shrink-0 items-center gap-4 px-[var(--gutter)]">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onCloseMobile}
+            aria-label={t.nav.closeMenu}
+            className="-ml-2 flex size-9 items-center justify-center"
+          >
+            <MenuGlyph open />
+          </button>
+          <BrandMark />
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-[var(--gutter)] pt-6 pb-8">
+          <div className="space-y-1">
+            <button type="button" onClick={() => go({ type: 'home' }, true)} className={drawerLink(route.type === 'home')}>
+              {t.nav.allTools}
+              <span className="text-[12px] text-[var(--ink-3)]">{TOOLS.length}</span>
+            </button>
+            <button type="button" onClick={() => go({ type: 'favorites' }, true)} className={drawerLink(route.type === 'favorites')}>
+              {t.nav.favorites}
+              {favoritesCount > 0 && <span className="text-[12px] text-[var(--ink-3)]">{favoritesCount}</span>}
+            </button>
+            <button type="button" onClick={() => go({ type: 'recent' }, true)} className={drawerLink(route.type === 'recent')}>
+              {t.nav.recent}
+              {recentCount > 0 && <span className="text-[12px] text-[var(--ink-3)]">{recentCount}</span>}
+            </button>
+          </div>
+
+          <div className="as-kicker mt-10 mb-3 !text-[12px] !leading-[18px]">{t.nav.categories}</div>
+          <div className="space-y-1">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => go({ type: 'category', category: cat.id }, true)}
+                className={drawerLink(activeCategory === cat.id)}
+              >
+                {t.categories[cat.id].name}
+                <span className="text-[12px] text-[var(--ink-3)]">{categoryCounts[cat.id]}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <div className="border-t border-[var(--line-soft)] px-[var(--gutter)] py-5 text-[12px] leading-[13.8px] tracking-[1px] text-[var(--ink-3)] uppercase">
+          {t.nav.localBadge}
+        </div>
+      </aside>
     </div>
   );
 
   return (
     <>
-      <aside
-        aria-label="Main navigation"
-        className={`relative z-10 hidden h-full shrink-0 flex-col border-e border-[var(--line-soft)] bg-[var(--paper-2)] transition-[width] duration-150 md:flex ${
-          collapsed ? 'w-[68px]' : 'w-[var(--sidebar-width)]'
-        }`}
-      >
-        {renderBody(false)}
-      </aside>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={onCloseMobile}
-            aria-hidden="true"
-          />
-          <aside className="relative z-10 flex h-full w-[272px] flex-col border-e border-[var(--line-soft)] bg-[var(--paper-2)] shadow-[var(--sh-lg)]">
-            {renderBody(true)}
-          </aside>
-        </div>
-      )}
+      {rail}
+      {drawer}
     </>
   );
 }

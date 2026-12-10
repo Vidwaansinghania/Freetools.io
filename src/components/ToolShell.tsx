@@ -1,72 +1,102 @@
 import { Suspense } from 'react';
-import { ArrowLeft, Star } from 'lucide-react';
-import { CATEGORIES } from '../tools/registry';
+import { Star } from 'lucide-react';
+import { TOOLS } from '../tools/registry';
 import { useI18n } from '../i18n';
-import type { ToolDefinition } from '../types/tool';
+import type { CategoryId, ToolDefinition } from '../types/tool';
+import { Arrow } from './BrandMark';
+import { ToolRow } from './ToolRow';
 
 interface ToolShellProps {
   tool: ToolDefinition;
   isFavorite: boolean;
   onToggleFavorite: () => void;
-  onBackHome: () => void;
+  onOpenCategory: (category: CategoryId) => void;
+  onSelectTool: (toolId: string) => void;
 }
 
-export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: ToolShellProps) {
+/** Tool page: article-style header, the workspace on a raised band, then related tools. */
+export function ToolShell({ tool, isFavorite, onToggleFavorite, onOpenCategory, onSelectTool }: ToolShellProps) {
   const { t } = useI18n();
   const Icon = tool.icon;
-  const cat = CATEGORIES.find((c) => c.id === tool.category);
   const meta = t.tools[tool.id];
   const ToolComponent = tool.component;
+  const categoryName = t.categories[tool.category].name;
+  const related = TOOLS.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 6);
 
   return (
-    <div data-cat={tool.category} className="mx-auto w-full max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="jk-card p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <span
-              className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-[var(--ink)] text-[#111] shadow-[var(--sh-sm)]"
-              style={{ background: cat?.colorVar ?? 'var(--yellow)' }}
-            >
-              <Icon className="size-6" />
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="jk-badge">{t.categories[tool.category].name}</span>
-                <span className="font-mono text-[11px] font-bold text-[var(--ink-3)]">{t.nav.localBadge}</span>
-              </div>
-              <h1 className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl">
-                {meta?.title ?? tool.id}
-              </h1>
-              <p className="mt-1 text-sm text-[var(--ink-2)]">{meta?.description}</p>
-            </div>
-          </div>
+    <div data-cat={tool.category}>
+      <section className="tone-surface">
+        <div className="as-wrap pt-8 pb-10 lg:pt-10 lg:pb-14">
+          <button type="button" onClick={() => onOpenCategory(tool.category)} className="as-cta">
+            <Arrow back />
+            {categoryName}
+          </button>
 
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={onToggleFavorite} className="jk-btn text-xs">
-              <Star
-                className={`size-4 ${isFavorite ? 'fill-[var(--yellow)] text-[var(--ink)]' : ''}`}
-              />
-              <span>{isFavorite ? t.common.removeFavorite : t.common.addFavorite}</span>
-            </button>
-            <button type="button" onClick={onBackHome} className="jk-btn text-xs">
-              <ArrowLeft className="size-4" />
-              <span>{t.common.backHome}</span>
-            </button>
+          <div className="mt-10 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[735px]">
+              <div className="as-kicker">
+                {categoryName} | {t.nav.localBadge}
+              </div>
+              <h1 className="as-display-hero mt-6 lg:mt-10">{meta?.title ?? tool.id}</h1>
+              <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{meta?.description}</p>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                onClick={onToggleFavorite}
+                aria-pressed={isFavorite}
+                className="as-cta"
+              >
+                <Star
+                  className={`size-4 ${isFavorite ? 'fill-[var(--accent)] text-[var(--accent)]' : 'text-[var(--accent)]'}`}
+                  strokeWidth={1.25}
+                />
+                {isFavorite ? t.common.removeFavorite : t.common.addFavorite}
+              </button>
+              <span className="hidden size-16 items-center justify-center border border-[var(--line-soft)] text-[var(--accent)] lg:flex">
+                <Icon className="size-7" strokeWidth={1} />
+              </span>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="jk-card p-5 sm:p-6">
-        <Suspense
-          fallback={
-            <div className="py-12 text-center font-mono text-sm text-[var(--ink-3)]">
-              {t.common.loadingTool}
+      <section className="tone-raised as-workspace">
+        <div className="as-wrap py-8 lg:py-12">
+          <Suspense
+            fallback={
+              <div className="py-16 text-center text-[12px] tracking-[1px] text-[var(--ink-3)] uppercase">
+                {t.common.loadingTool}
+              </div>
+            }
+          >
+            <ToolComponent key={tool.id} {...(tool.props ?? {})} />
+          </Suspense>
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section className="tone-surface">
+          <div className="as-wrap as-band">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div className="as-kicker">More in {categoryName}</div>
+                <h2 className="as-display-section mt-6 lg:mt-10">Related tools</h2>
+              </div>
+              <button type="button" onClick={() => onOpenCategory(tool.category)} className="as-cta">
+                Explore all
+                <Arrow />
+              </button>
             </div>
-          }
-        >
-          <ToolComponent key={tool.id} {...(tool.props ?? {})} />
-        </Suspense>
-      </div>
+            <div className="as-grid as-grid-3 mt-10">
+              {related.map((x) => (
+                <ToolRow key={x.id} tool={x} isFavorite={false} onSelect={onSelectTool} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

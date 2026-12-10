@@ -61,7 +61,7 @@ export default function RegexTesterTool() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-1 items-center rounded-md border border-[var(--ink)] bg-[var(--field)] px-3">
+        <div className="flex flex-1 items-center rounded-md border border-[var(--line-mid)] bg-[var(--field)] px-3 transition-colors duration-300 focus-within:border-[var(--accent)]">
           <span className="font-mono text-sm font-bold text-[var(--ink-3)]">/</span>
           <input
             type="text"

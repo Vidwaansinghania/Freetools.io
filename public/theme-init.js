@@ -1,9 +1,8 @@
 (function () {
   try {
-    var v = localStorage.getItem('freetools-theme');
-    var d = v === 'dark' || (v !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = d ? 'dark' : 'light';
+    var v = localStorage.getItem('freetools-theme-aston');
+    document.documentElement.dataset.theme = v === 'light' ? 'light' : 'dark';
   } catch (e) {
-    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.theme = 'dark';
   }
 })();
