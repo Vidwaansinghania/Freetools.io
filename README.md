@@ -8,19 +8,22 @@ Free browser tools that run on your device. PDFs, images, code, data, text, desi
 
 ## Tools
 
-167 tools in 9 categories, most of them for images and PDFs.
+451 tools in 12 categories. Images and PDFs are the largest groups; developer, utilities, data, text, design, security and social tools fill out the rest.
 
 | Category | Tools |
 |---|---|
 | Images | Converter and compressor, resize, crop and batch tools, 25 filters and effects, text and watermark, mockups and frames, stitch and split, GIF maker and frame extractor, favicon and app icons, background removal, blur and redact, EXIF viewer and remover, palette and color extractor, generators, webcam photo, SVG to PNG, image to Base64, PDF to images, extract PDF images |
 | PDF | Merge, split, organize and reorder pages; edit, annotate, sign and secure redaction; watermark, page numbers, header and footer, Bates numbering; crop, resize, margins, N-up and booklet; compress; protect, unlock and permissions; convert to and from images, text, Markdown, HTML and Word; viewer, compare and inspectors |
-| Developer | JSON formatter and validator, JWT decoder, regex tester, Base64/URL/HTML codec, cron parser, Unix timestamp converter |
-| Data | CSV to JSON, YAML to JSON, number base converter, text diff |
-| Text | Word and frequency counter, case converter, line cleaner, Markdown preview |
-| Design | Color converter with WCAG contrast, CSS gradient generator, CSS shadow builder |
-| Security | Password generator, MD5/SHA hashes for text and files, UUID/ULID/NanoID, AES-256-GCM encrypt and decrypt |
-| Files | ZIP creator and viewer, file info and magic-bytes hex header |
-| Utilities | QR code generator (PNG and SVG), unit converter |
+| Developer | JSON, JWT, regex, Base64/URL/HTML, cron and timestamps; hex, binary, Base32, Morse and Unicode encoders; SQL, XML, HTML, CSS and YAML formatters; curl, fetch, axios and HTTPie code; git, semver and .gitignore helpers; IP, CIDR, subnet and IPv6 calculators; chmod; CSS clamp and unit calculators; JWT signing, TOTP, RSA, SSH and key-pair generators; HTTP, MIME, header and regex references; hex viewer, CSS playground, code to image |
+| Data | CSV preview, cleaner, validator, formatter, sorter, splitter and merger; JSON studio, viewer, diff, schema, JSONPath and TypeScript types; flatten and unflatten; CSV and JSON to SQL INSERT; CSV charts; statistics, standard deviation and percentiles; mock data; plus CSV to JSON, YAML to JSON, number bases and text diff |
+| Text | Extractors for URLs, emails, hashtags, numbers and phones; find and replace; line numbers; Markdown TOC, links, formatter and diff; HTML to Markdown; duplicate-word and phrase finders; readability; Unicode fancy text styles; redactor; plus word counter, case converter, line cleaner and Markdown preview |
+| Design | Palette, type scale, spacing scale and responsive font calculators; CSS generators for glass, neumorphism, neo-brutalism, buttons, blobs, noise, radius and text shadow; SVG viewer, optimizer and inspector; DPI and print size; plus color converter with WCAG contrast, gradients and shadows |
+| Security | Password and passphrase generators, PIN, random hex and Base64 keys, token inspector, MD5/SHA hashes for text and files, UUID/ULID/NanoID, AES-256-GCM encrypt and decrypt |
+| Files | ZIP creator and viewer, file info and magic-bytes hex header, file size analyzer, duplicate finder, file compare, folder overview, batch rename to ZIP, password file encryption (AES-256-GCM) |
+| Utilities | Loan, EMI, mortgage (Canadian and US compounding), compound interest, CAGR, SIP, ROI and tax calculators; percentage, fraction, statistics and scientific calculators; dates, working days, time zones and age; stopwatch, timers, world clock; tone, noise and metronome; random pickers; barcodes and QR (generator, vCard, scanner); unit converters |
+| Social | Post graphics at every platform size, profile picture maker, social image resizer, hashtag and caption tools, thread splitter, share links, character counter |
+| Business | Invoice, quote, receipt, bill, proforma, credit note, purchase order, packing slip, expense report and timesheet-to-invoice documents (print or save as PDF); discount, margin, markup, break-even, commission, revenue, profit margin and ad metrics (ROAS, CTR, CPM, CPC, conversion rate) |
+| Career | One-page résumé layouts and cover letter layout with page-fit checks, job keyword matcher |
 
 ## Run it
 

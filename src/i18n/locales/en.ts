@@ -1,12 +1,17 @@
 import type { LocaleMessages } from '../types';
 import { IMAGE_META } from '../../tools/meta/images';
 import { PDF_META } from '../../tools/meta/pdf';
+import { EASY_META } from '../../tools/meta/easy';
 
 /** Text for tools that share an engine, built from their metadata. */
 const extraTools = Object.fromEntries(
-  [...IMAGE_META, ...PDF_META].map((meta) => [
+  [...IMAGE_META, ...PDF_META, ...EASY_META].map((meta) => [
     meta.id,
-    { title: meta.title, summary: meta.summary, description: `${meta.summary}. Runs entirely in your browser; your files are never uploaded.` },
+    {
+      title: meta.title,
+      summary: meta.summary,
+      description: `${meta.summary}. Runs entirely in your browser; ${meta.category === 'images' || meta.category === 'pdf' ? 'your files are never uploaded' : 'nothing you enter is uploaded'}.`,
+    },
   ]),
 );
 
@@ -102,13 +107,16 @@ export const en: LocaleMessages = {
   categories: {
     images: { name: 'Images', description: 'Convert, compress, resize, crop, Base64 & SVG export' },
     pdf: { name: 'PDF', description: 'Client-side PDF merge, split, rotate & images-to-PDF' },
-    developer: { name: 'Developer', description: 'JSON, JWT, Regex, codecs, Cron & timestamps' },
-    data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
-    text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
-    design: { name: 'Design', description: 'Color converter, WCAG contrast, CSS gradients & shadows' },
-    security: { name: 'Security', description: 'Password generator, hashing, UUID/ULID & AES-GCM' },
-    files: { name: 'Files', description: 'ZIP archiver/inspector & binary magic-bytes hex dump' },
-    utilities: { name: 'Utilities', description: 'QR code generator & storage/length/weight/CSS units' },
+    developer: { name: 'Developer', description: 'Encoders, formatters, request code, git, subnets, keys, JWT and regex' },
+    data: { name: 'Data', description: 'CSV and JSON cleaning, conversion, charts, SQL, statistics and mock data' },
+    text: { name: 'Text', description: 'Extractors, find and replace, Markdown, readability and fancy Unicode text' },
+    design: { name: 'Design', description: 'Colors, CSS generators, type and spacing scales, SVG and print size' },
+    security: { name: 'Security', description: 'Passwords, passphrases, hashing, random keys, tokens and AES-GCM' },
+    files: { name: 'Files', description: 'File sizes, duplicates, compare, batch rename, folder overview, ZIP, hex header and file encryption' },
+    utilities: { name: 'Utilities', description: 'Loans, mortgages, dates, unit and math calculators, timers, QR codes and barcodes' },
+    business: { name: 'Business', description: 'Invoices, quotes, receipts and purchase orders, plus margin, break-even, commission and ad metrics' },
+    career: { name: 'Career', description: 'One-page résumé and cover letter layouts, and a job keyword matcher' },
+    social: { name: 'Social', description: 'Post graphics at every platform size, hashtags, captions and thread tools' },
   },
   tools: {
     'image-converter': {

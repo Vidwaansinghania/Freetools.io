@@ -10,7 +10,10 @@ export type CategoryId =
   | 'design'
   | 'security'
   | 'files'
-  | 'utilities';
+  | 'utilities'
+  | 'social'
+  | 'business'
+  | 'career';
 
 export interface CategoryMeta {
   id: CategoryId;

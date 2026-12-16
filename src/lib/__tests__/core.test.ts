@@ -128,7 +128,7 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     expect(parsed.hours.has(9)).toBe(true);
     const runs = getNextCronRuns('*/15 * * * *', 4, new Date('2026-01-01T00:00:00Z'));
     expect(runs).toHaveLength(4);
-    expect(runs[0].getMinutes()).toBe(15);
+    expect(runs[0].getMinutes() % 15).toBe(0); // local-time cron, so this holds in half-hour time zones too
   });
 
   it('computes line diffs, text stats, markdown, page ranges and magic headers', () => {

@@ -39,11 +39,15 @@ import {
   Type,
   Sparkles,
   FileSpreadsheet,
+  Share2,
+  Building2,
+  GraduationCap,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 import { ENGINES } from './engines';
 import { IMAGE_META } from './meta/images';
 import { PDF_META } from './meta/pdf';
+import { EASY_META } from './meta/easy';
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'images', colorVar: 'var(--blue)', icon: Image },
@@ -55,6 +59,9 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: 'security', colorVar: 'var(--cyan)', icon: ShieldCheck },
   { id: 'files', colorVar: 'var(--mint)', icon: FolderArchive },
   { id: 'utilities', colorVar: 'var(--orange)', icon: Wrench },
+  { id: 'social', colorVar: 'var(--pink)', icon: Share2 },
+  { id: 'business', colorVar: 'var(--orange)', icon: Building2 },
+  { id: 'career', colorVar: 'var(--mint)', icon: GraduationCap },
 ];
 
 const BASE_TOOLS: ToolDefinition[] = [
@@ -316,7 +323,7 @@ const BASE_TOOLS: ToolDefinition[] = [
   },
 ];
 
-export const EXTRA_META = [...IMAGE_META, ...PDF_META];
+export const EXTRA_META = [...IMAGE_META, ...PDF_META, ...EASY_META];
 
 export const TOOLS: ToolDefinition[] = [
   ...BASE_TOOLS,
