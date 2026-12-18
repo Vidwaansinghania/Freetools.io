@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-// New key for the Aston theme, so the old auto-saved McLaren choice doesn't carry over.
-const THEME_KEY = 'freetools-theme-aston';
+// New key for the Cornell theme, so an earlier theme's saved choice doesn't carry over.
+const THEME_KEY = 'freetools-theme-cornell';
 const FAV_KEY = 'freetools-favorites';
 const RECENT_KEY = 'freetools-recent';
 const MAX_RECENT = 12;
@@ -26,7 +26,7 @@ function readInitialTheme(): ThemeMode {
   } catch {
     // ignore
   }
-  // The Aston theme is dark by default; light is opt-in through the toggle.
+  // The theme is dark (Void) by default; light is opt-in through the toggle.
   return 'dark';
 }
 

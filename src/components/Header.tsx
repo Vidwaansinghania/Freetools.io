@@ -42,7 +42,7 @@ export function Header({
 
         <BrandMark className="lg:hidden" />
 
-        <span className="hidden min-w-0 flex-1 truncate text-[12px] leading-[14px] tracking-[1px] text-[var(--ink-3)] uppercase lg:block">
+        <span className="hidden min-w-0 flex-1 truncate font-mono text-[11px] leading-[16px] tracking-[0.18em] text-[var(--ink-3)] uppercase lg:block">
           {title}
         </span>
         <span className="flex-1 lg:hidden" />
@@ -50,7 +50,7 @@ export function Header({
         <button type="button" onClick={onOpenSearch} className="as-pill" aria-label={t.nav.searchPlaceholder}>
           <Search className="size-3.5 shrink-0" strokeWidth={1.5} />
           <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden font-sans text-[11px] text-[var(--ink-3)] md:inline">{t.nav.searchShortcut}</kbd>
+          <kbd className="hidden font-mono text-[11px] text-[var(--ink-3)] md:inline">{t.nav.searchShortcut}</kbd>
         </button>
       </div>
     </header>

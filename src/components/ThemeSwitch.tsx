@@ -29,7 +29,7 @@ export function ThemeSwitch({ theme, onToggle }: { theme: ThemeMode; onToggle: (
     <div
       role="group"
       aria-label="Colour theme"
-      className="as-material as-pill fixed right-4 bottom-4 z-40 !h-auto !gap-1 border border-[var(--line-soft)] !p-1 lg:right-6 lg:bottom-6"
+      className="as-material as-pill fixed right-4 bottom-4 z-40 !h-auto !gap-1 !p-1 lg:right-6 lg:bottom-6"
     >
       {option('light', 'Light theme', Sun)}
       {option('dark', 'Dark theme', Moon)}

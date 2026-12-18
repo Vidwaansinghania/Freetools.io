@@ -56,7 +56,7 @@ export default function SocialTool({ w, h, mode = 'maker', title: defTitle }: { 
   const [angle, setAngle] = useState(135);
   const [dim, setDim] = useState(45);
   const [handle, setHandle] = useState('@yourname');
-  const [accent, setAccent] = useState('#cedc00');
+  const [accent, setAccent] = useState('#ff4d4d');
   const [img, setImg] = useState<ImageBitmap | null>(null);
   const [fit, setFit] = useState<'cover' | 'contain' | 'stretch'>('cover');
   const [zoom, setZoom] = useState(1);
@@ -64,7 +64,7 @@ export default function SocialTool({ w, h, mode = 'maker', title: defTitle }: { 
   const [oy, setOy] = useState(0);
   const [shape, setShape] = useState<'circle' | 'rounded' | 'square'>('circle');
   const [bw, setBw] = useState(0);
-  const [bc, setBc] = useState('#cedc00');
+  const [bc, setBc] = useState('#ff4d4d');
   const [fmt, setFmt] = useState<'png' | 'jpeg'>('png');
   const canvas = useRef<HTMLCanvasElement>(null);
 

@@ -79,8 +79,8 @@ export function Sidebar({
 
   /* ---------- Desktop rail ---------- */
   const railItem = (active: boolean) =>
-    `group flex w-full items-center gap-3 px-3 py-2 text-left text-[14px] leading-[20px] transition-colors duration-300 ${
-      active ? 'bg-[var(--control-fill)] text-[var(--ink)]' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
+    `group flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-[14px] leading-[20px] transition-colors duration-300 ${
+      active ? 'bg-[var(--tint)] text-[var(--ink)]' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
     }`;
 
   const countCls = (active: boolean) =>
@@ -138,7 +138,7 @@ export function Sidebar({
         </div>
 
         <div>
-          {showText && <div className="as-kicker mb-3 px-3 !text-[12px] !leading-[18px]">{t.nav.categories}</div>}
+          {showText && <div className="as-kicker mb-3 px-3 !text-[11px] !leading-[16px]">{t.nav.categories}</div>}
           <div className="space-y-0.5">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -168,8 +168,8 @@ export function Sidebar({
 
       {showText && (
         <div className="border-t border-[var(--line-soft)] px-6 py-4">
-          <div className="flex items-center gap-2.5 text-[11px] tracking-[1px] text-[var(--ink-3)] uppercase">
-            <span className="inline-block size-1.5 bg-[var(--accent)]" />
+          <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.14em] text-[var(--ink-3)] uppercase">
+            <span className="inline-block size-1.5 rounded-full bg-[var(--accent)]" />
             <span className="truncate">{t.nav.localBadge}</span>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function Sidebar({
 
   /* ---------- Mobile drawer: translucent, from the left ---------- */
   const drawerLink = (active: boolean) =>
-    `as-nav-link flex w-full items-baseline gap-3 py-2.5 text-left text-[16px] leading-[18.4px] tracking-[1px] ${
+    `as-nav-link flex w-full items-baseline gap-3 py-2.5 text-left text-[16px] leading-[20px] ${
       active ? 'text-[var(--accent)]' : 'text-[var(--ink)]'
     }`;
 
@@ -196,7 +196,7 @@ export function Sidebar({
         aria-label="Main navigation"
         aria-hidden={!mobileOpen}
         data-open={mobileOpen}
-        className="as-drawer as-drawer-material as-on-dark fixed inset-y-0 left-0 z-50 flex w-[min(408px,88vw)] flex-col"
+        className="as-drawer as-drawer-material fixed inset-y-0 left-0 z-50 flex w-[min(408px,88vw)] flex-col"
       >
         <div className="flex h-[var(--header-height)] shrink-0 items-center gap-4 px-[var(--gutter)]">
           <button
@@ -227,7 +227,7 @@ export function Sidebar({
             </button>
           </div>
 
-          <div className="as-kicker mt-10 mb-3 !text-[12px] !leading-[18px]">{t.nav.categories}</div>
+          <div className="as-kicker mt-10 mb-3 !text-[11px] !leading-[16px]">{t.nav.categories}</div>
           <div className="space-y-1">
             {CATEGORIES.map((cat) => (
               <button
@@ -243,7 +243,7 @@ export function Sidebar({
           </div>
         </nav>
 
-        <div className="border-t border-[var(--line-soft)] px-[var(--gutter)] py-5 text-[12px] leading-[13.8px] tracking-[1px] text-[var(--ink-3)] uppercase">
+        <div className="border-t border-[var(--line-soft)] px-[var(--gutter)] py-5 font-mono text-[10px] leading-[14px] tracking-[0.14em] text-[var(--ink-3)] uppercase">
           {t.nav.localBadge}
         </div>
       </aside>

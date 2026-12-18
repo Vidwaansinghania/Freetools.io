@@ -1,4 +1,4 @@
-/** Aston ships no logo: the name is set in type, in the driver-first style. */
+/** The name set in type. The theme borrows Cornell's visual system, not its marks. */
 export function BrandMark({ className = '' }: { className?: string }) {
   return <span className={`as-wordmark whitespace-nowrap ${className}`}>Freetools.io</span>;
 }

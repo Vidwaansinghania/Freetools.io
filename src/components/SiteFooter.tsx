@@ -3,14 +3,14 @@ import { useI18n } from '../i18n';
 import { BrandMark } from './BrandMark';
 import type { ActiveRoute } from './Sidebar';
 
-/** Footer on paper (white with black ink) in both themes. */
+/** Footer on the page ground, set off by a hairline. */
 export function SiteFooter({ onNavigate }: { onNavigate: (next: ActiveRoute) => void }) {
   const { t } = useI18n();
   const link =
     'text-left text-[14px] leading-[18.9px] text-[var(--ink)] underline-offset-4 decoration-1 hover:underline';
 
   return (
-    <footer className="tone-paper">
+    <footer className="tone-surface border-t border-[var(--line-soft)]">
       {/* Extra bottom room so the corner theme switch never covers the credit line */}
       <div className="as-wrap pt-[45px] pb-[96px]">
         <div className="grid gap-10 border-b border-[var(--line-soft)] pb-[70px] md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,3fr)] md:gap-16">
@@ -55,7 +55,7 @@ export function SiteFooter({ onNavigate }: { onNavigate: (next: ActiveRoute) => 
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-[12px] leading-[18px] text-[var(--ink-3)]">
-          <span className="tracking-[1px] uppercase">{t.nav.localBadge}</span>
+          <span className="font-mono text-[11px] tracking-[0.18em] uppercase">{t.nav.localBadge}</span>
           <span>
             Inspired by{' '}
             <a

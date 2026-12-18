@@ -19,10 +19,26 @@ interface HomeViewProps {
 }
 
 /* Bands alternate so no two neighbours share a colour. */
-const BAND_TONES = ['tone-surface', 'tone-brand', 'tone-raised'] as const;
+const BAND_TONES = ['tone-surface', 'tone-raised'] as const;
 const PREVIEW_COUNT = 6;
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Split "A, B on your C" into the staggered headline; any other wording is shown as written. */
+function HeroHeadline({ text }: { text: string }) {
+  const m = /^(.*?,) (.*) (on your) (.*)$/.exec(text);
+  if (!m) return <>{text}</>;
+  const [, first, second, joiner, last] = m;
+  return (
+    <span className="cx-headline">
+      <span>{first}</span>{' '}
+      <span>{second}</span>{' '}
+      <span className="cx-headline-right">
+        <em className="cx-em">{joiner}</em> {last}
+      </span>
+    </span>
+  );
+}
 
 export function HomeView({
   mode,
@@ -89,7 +105,7 @@ export function HomeView({
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-[735px]">
                 <div className="as-kicker">{kicker}</div>
-                <h1 className="as-display-hero mt-10 lg:mt-[60px]">{title}</h1>
+                <h1 className="as-display-hero mt-2">{title}</h1>
                 {description && <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{description}</p>}
               </div>
               {Icon && (
@@ -130,11 +146,14 @@ export function HomeView({
       {/* Hero */}
       <section className="tone-surface">
         <div className="as-wrap pt-10 pb-16 lg:pt-12 lg:pb-[115px]">
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+          <div className="grid gap-14 xl:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] xl:gap-16">
             <div className="flex flex-col justify-end">
+              <div aria-hidden="true" className="cx-grid-bg mb-8 h-24 lg:h-auto lg:min-h-24 lg:flex-1" />
               <div className="as-kicker">{t.home.heroEyebrow}</div>
-              <h1 className="as-display-hero mt-10 max-w-[735px] lg:mt-[60px]">{t.home.heroTitle}</h1>
-              <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{t.home.heroSubtitle}</p>
+              <h1 className="as-display-hero cx-hero-title mt-2 max-w-[735px]">
+                <HeroHeadline text={t.home.heroTitle} />
+              </h1>
+              <p className="as-standfirst mt-6 max-w-[620px] text-[var(--ink-2)]">{t.home.heroSubtitle}</p>
 
               <label className="mt-10 flex items-center gap-3 border-b border-[var(--line-mid)] pb-3 transition-colors duration-300 focus-within:border-[var(--accent)] lg:mt-14">
                 <Search className="size-5 shrink-0 text-[var(--accent)]" strokeWidth={1.25} />
@@ -150,7 +169,7 @@ export function HomeView({
                   <button
                     type="button"
                     onClick={() => setSearchText('')}
-                    className="shrink-0 text-[12px] tracking-[1px] text-[var(--ink-3)] uppercase hover:text-[var(--ink)]"
+                    className="shrink-0 font-mono text-[11px] tracking-[0.18em] text-[var(--ink-3)] uppercase hover:text-[var(--ink)]"
                   >
                     {t.common.clear}
                   </button>
@@ -169,7 +188,7 @@ export function HomeView({
                     onClick={() => onSelectCategory(cat.id)}
                     className="as-row w-full !items-center !gap-4 !py-3"
                   >
-                    <span className="w-6 text-[12px] text-[var(--ink-3)] tabular-nums">{pad(i + 1)}</span>
+                    <span className="cx-index w-6">{pad(i + 1)}</span>
                     <span className="flex-1 text-[15px]">{t.categories[cat.id].name}</span>
                     <span className="text-[12px] text-[var(--ink-3)] tabular-nums">
                       {TOOLS.filter((x) => x.category === cat.id).length}
@@ -202,15 +221,15 @@ export function HomeView({
       ) : (
         <>
           {/* Figures band */}
-          <section className="tone-brand">
-            <div className="as-wrap grid grid-cols-3 gap-6 py-12 lg:py-16">
+          <section className="tone-surface border-t border-[var(--line-soft)]">
+            <div className="as-wrap grid grid-cols-3 gap-6 py-8">
               {[
                 { n: String(TOOLS.length), label: t.home.statsTools },
                 { n: pad(CATEGORIES.length), label: t.home.statsCategories },
                 { n: '0', label: 'Uploads' },
               ].map((s) => (
-                <div key={s.label}>
-                  <div className="as-numeral text-[var(--accent)]">{s.n}</div>
+                <div key={s.label} className="border-l border-[var(--line-soft)] pl-4 first:border-l-0 first:pl-0">
+                  <div className="as-numeral">{s.n}</div>
                   <div className="as-stat-label mt-1">{s.label}</div>
                 </div>
               ))}
@@ -221,7 +240,7 @@ export function HomeView({
           <section className="tone-raised">
             <div className="as-wrap as-band">
               <div className="as-kicker">Explore</div>
-              <h2 className="as-display-section mt-10 lg:mt-[60px]">{t.home.featuredTitle}</h2>
+              <h2 className="as-display-section mt-2">{t.home.featuredTitle}</h2>
               <div className="as-grid as-grid-3 mt-10">{featuredTools.map((tool) => row(tool, true))}</div>
             </div>
           </section>
@@ -242,9 +261,9 @@ export function HomeView({
                   >
                     <div className={`flex flex-col ${flip ? 'lg:order-2' : ''}`}>
                       <div className="as-kicker">
-                        {pad(i + 1)} | {catTools.length} {t.home.toolCountSuffix}
+                        <span className="cx-index">{pad(i + 1)}</span> | {catTools.length} {t.home.toolCountSuffix}
                       </div>
-                      <h2 className="as-display-section mt-10 lg:mt-[60px]">{t.categories[cat.id].name}</h2>
+                      <h2 className="as-display-section mt-2">{t.categories[cat.id].name}</h2>
                       <p className="mt-2.5 max-w-[470px] text-[16px] leading-[24px] text-[var(--ink-2)]">
                         {t.categories[cat.id].description}
                       </p>
@@ -262,12 +281,12 @@ export function HomeView({
             );
           })}
 
-          {/* The one lime band */}
-          <section className="tone-accent">
+          {/* The one emphasis panel */}
+          <section className="tone-emphasis">
             <div className="as-wrap as-band">
               <div className="max-w-[735px]">
                 <div className="as-kicker">{t.home.statsPrivacy} | {t.home.statsPrivacyValue}</div>
-                <h2 className="as-display-section mt-10 lg:mt-[60px]">Nothing you open here leaves your device</h2>
+                <h2 className="as-display-section mt-2">Nothing you open here leaves your device</h2>
                 <p className="mt-2.5 max-w-[620px] text-[16px] leading-[24px]">{t.home.footerNote}</p>
               </div>
             </div>

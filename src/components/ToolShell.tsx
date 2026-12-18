@@ -37,7 +37,7 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onOpenCategory, 
               <div className="as-kicker">
                 {categoryName} | {t.nav.localBadge}
               </div>
-              <h1 className="as-display-hero mt-6 lg:mt-10">{meta?.title ?? tool.id}</h1>
+              <h1 className="as-display-hero mt-2">{meta?.title ?? tool.id}</h1>
               <p className="as-standfirst mt-2.5 max-w-[620px] text-[var(--ink-2)]">{meta?.description}</p>
             </div>
 
@@ -66,7 +66,7 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onOpenCategory, 
         <div className="as-wrap py-8 lg:py-12">
           <Suspense
             fallback={
-              <div className="py-16 text-center text-[12px] tracking-[1px] text-[var(--ink-3)] uppercase">
+              <div className="py-16 text-center font-mono text-[11px] tracking-[0.18em] text-[var(--ink-3)] uppercase">
                 {t.common.loadingTool}
               </div>
             }
@@ -82,7 +82,7 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onOpenCategory, 
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <div className="as-kicker">More in {categoryName}</div>
-                <h2 className="as-display-section mt-6 lg:mt-10">Related tools</h2>
+                <h2 className="as-display-section mt-2">Related tools</h2>
               </div>
               <button type="button" onClick={() => onOpenCategory(tool.category)} className="as-cta">
                 Explore all

@@ -27,7 +27,7 @@ button {
   padding: .6rem 1.2rem;
   border: 0;
   border-radius: 999px;
-  background: #cedc00;
+  background: #ff4d4d;
   font-weight: 700;
   cursor: pointer;
 }

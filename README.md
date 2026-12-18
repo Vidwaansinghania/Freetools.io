@@ -47,13 +47,13 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which tests and builds th
 
 ## Design
 
-The theme follows the McLaren design system: papaya `#ff8000` with black, white and greys, square corners with a 45° cut on the top-right, flat surfaces with one shadow under the header, Archivo for headlines and Noto Sans for body text. The tokens are in `src/styles/theme.css`. There is no McLaren logo or proprietary typeface in this repo.
+The theme takes its colours, type and shape from a Cornell-inspired design system: black, white and a sparing Tuscan red, near-square corners and hairline borders, with Space Grotesk for text, Instrument Serif italic in the home headline and Space Mono for labels. Dark is the default, there is a light theme, and a higher-contrast palette applies when your system asks for it. The tokens are in `src/styles/theme.css`. Freetools.io is not connected to Cornell University and uses none of its logos.
 
 ## Credits and license
 
 Freetools.io is inspired by [Jellykit.org](https://jellykit.org/), the browser-only toolkit whose idea and layout this project follows.
 
-MIT. The code started from [jellykit-i18n](https://github.com/paipiange/jellykit-i18n) by paipiange, also MIT, and the original copyright notice is kept in `LICENSE`. The English-only rewrite, rebrand and McLaren theme are separate changes on top of it.
+MIT. The code started from [jellykit-i18n](https://github.com/paipiange/jellykit-i18n) by paipiange, also MIT, and the original copyright notice is kept in `LICENSE`. The English-only rewrite, rebrand and theme are separate changes on top of it.
 
 ## Privacy
 

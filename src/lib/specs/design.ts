@@ -139,7 +139,7 @@ export const DESIGN_C: Record<string, CalcSpec> = {
     },
   },
   'border-radius': {
-    fields: [numField('tl', 'Top left', 24, 0, 300), numField('tr', 'Top right', 24, 0, 300), numField('br', 'Bottom right', 24, 0, 300), numField('bl', 'Bottom left', 24, 0, 300), { key: 'unit', label: 'Unit', type: 'select', def: 'px', options: [['px', 'px'], ['%', '%'], ['rem', 'rem']] }, colorField('color', 'Box color', '#cedc00')],
+    fields: [numField('tl', 'Top left', 24, 0, 300), numField('tr', 'Top right', 24, 0, 300), numField('br', 'Bottom right', 24, 0, 300), numField('bl', 'Bottom left', 24, 0, 300), { key: 'unit', label: 'Unit', type: 'select', def: 'px', options: [['px', 'px'], ['%', '%'], ['rem', 'rem']] }, colorField('color', 'Box color', '#ff4d4d')],
     run: (v) => {
       const u = str(v, 'unit');
       const [a, b, c, d] = ['tl', 'tr', 'br', 'bl'].map((k) => num(v, k));
@@ -183,7 +183,7 @@ export const DESIGN_C: Record<string, CalcSpec> = {
     },
   },
   'text-shadow': {
-    fields: [numField('x', 'Horizontal offset (px)', 3, -50, 50), numField('y', 'Vertical offset (px)', 3, -50, 50), numField('blur', 'Blur (px)', 6, 0, 80), colorField('color', 'Shadow color', '#000000'), numField('op', 'Shadow opacity', 0.4, 0, 1, 0.05), { key: 'glow', label: 'Add a second glow layer', type: 'check', def: false }, colorField('glowColor', 'Glow color', '#cedc00'), colorField('text', 'Text color', '#ffffff'), colorField('bg', 'Background', '#3b4252')],
+    fields: [numField('x', 'Horizontal offset (px)', 3, -50, 50), numField('y', 'Vertical offset (px)', 3, -50, 50), numField('blur', 'Blur (px)', 6, 0, 80), colorField('color', 'Shadow color', '#000000'), numField('op', 'Shadow opacity', 0.4, 0, 1, 0.05), { key: 'glow', label: 'Add a second glow layer', type: 'check', def: false }, colorField('glowColor', 'Glow color', '#ff4d4d'), colorField('text', 'Text color', '#ffffff'), colorField('bg', 'Background', '#3b4252')],
     run: (v) => {
       const layers = [`${num(v, 'x')}px ${num(v, 'y')}px ${num(v, 'blur')}px ${rgba(str(v, 'color'), num(v, 'op'))}`];
       if (bool(v, 'glow')) layers.push(`0 0 20px ${str(v, 'glowColor')}`, `0 0 40px ${rgba(str(v, 'glowColor'), 0.6)}`);
@@ -223,7 +223,7 @@ export const DESIGN_C: Record<string, CalcSpec> = {
     },
   },
   'css-button': {
-    fields: [{ key: 'label', label: 'Label', type: 'text', def: 'Get started' }, colorField('bg', 'Background', '#cedc00'), colorField('fg', 'Text color', '#111111'), numField('radius', 'Corner radius (px)', 8, 0, 60), numField('py', 'Vertical padding (px)', 12, 0, 40), numField('px', 'Horizontal padding (px)', 24, 0, 80), numField('size', 'Font size (px)', 16, 10, 36), numField('weight', 'Weight', 700, 100, 900, 100), numField('bw', 'Border width (px)', 0, 0, 8), colorField('bc', 'Border color', '#111111'), { key: 'shadow', label: 'Shadow', type: 'select', def: 'soft', options: [['none', 'None'], ['soft', 'Soft'], ['hard', 'Hard offset']] }],
+    fields: [{ key: 'label', label: 'Label', type: 'text', def: 'Get started' }, colorField('bg', 'Background', '#ff4d4d'), colorField('fg', 'Text color', '#111111'), numField('radius', 'Corner radius (px)', 8, 0, 60), numField('py', 'Vertical padding (px)', 12, 0, 40), numField('px', 'Horizontal padding (px)', 24, 0, 80), numField('size', 'Font size (px)', 16, 10, 36), numField('weight', 'Weight', 700, 100, 900, 100), numField('bw', 'Border width (px)', 0, 0, 8), colorField('bc', 'Border color', '#111111'), { key: 'shadow', label: 'Shadow', type: 'select', def: 'soft', options: [['none', 'None'], ['soft', 'Soft'], ['hard', 'Hard offset']] }],
     run: (v) => {
       const sh = str(v, 'shadow') === 'soft' ? '0 4px 14px rgba(0,0,0,.25)' : str(v, 'shadow') === 'hard' ? '4px 4px 0 #111' : 'none';
       const base = { background: str(v, 'bg'), color: str(v, 'fg'), borderRadius: num(v, 'radius'), padding: `${num(v, 'py')}px ${num(v, 'px')}px`, fontSize: num(v, 'size'), fontWeight: num(v, 'weight'), border: `${num(v, 'bw')}px solid ${str(v, 'bc')}`, boxShadow: sh, cursor: 'pointer', fontFamily: 'inherit' };
@@ -288,7 +288,7 @@ export const DESIGN_T: Record<string, TransformSpec> = {
     inputLabel: 'SVG',
     ext: 'svg',
     mime: 'image/svg+xml',
-    sample: '<?xml version="1.0"?>\n<!-- made with an editor -->\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="100" viewBox="0 0 100 100">\n  <metadata>editor data</metadata>\n  <g id="empty"></g>\n  <path d="M 10.123456 10.987654 L 90.5555 90.4444 Z" fill="#cedc00" inkscape:label="x"/>\n</svg>',
+    sample: '<?xml version="1.0"?>\n<!-- made with an editor -->\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="100" viewBox="0 0 100 100">\n  <metadata>editor data</metadata>\n  <g id="empty"></g>\n  <path d="M 10.123456 10.987654 L 90.5555 90.4444 Z" fill="#ff4d4d" inkscape:label="x"/>\n</svg>',
     fields: [{ key: 'dec', label: 'Decimal places to keep', type: 'number', def: 2, min: 0, max: 6 }, { key: 'dims', label: 'Remove width and height (keep viewBox)', type: 'check', def: false }],
     run: (i, v) => {
       const r = optimizeSvg(i, Math.max(0, Math.floor(num(v, 'dec') || 0)), bool(v, 'dims'));
@@ -297,7 +297,7 @@ export const DESIGN_T: Record<string, TransformSpec> = {
   },
   'svg-inspector': {
     inputLabel: 'SVG',
-    sample: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><rect width="120" height="80" fill="#222"/><circle cx="40" cy="40" r="20" fill="#cedc00"/><text x="70" y="45" font-family="Arial" font-size="14" fill="#fff">Hi</text></svg>',
+    sample: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><rect width="120" height="80" fill="#222"/><circle cx="40" cy="40" r="20" fill="#ff4d4d"/><text x="70" y="45" font-family="Arial" font-size="14" fill="#fff">Hi</text></svg>',
     run: (i) => {
       const doc = new DOMParser().parseFromString(i, 'image/svg+xml');
       if (doc.querySelector('parsererror')) return { error: 'That is not valid SVG.' };

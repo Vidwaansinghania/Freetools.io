@@ -29,7 +29,7 @@ export function ToolRow({ tool, isFavorite, showCategory = false, onSelect, onTo
         </span>
         <span className="min-w-0 flex-1">
           {showCategory && (
-            <span className="mb-1 block text-[11px] leading-[14px] tracking-[1px] text-[var(--ink-3)] uppercase">
+            <span className="mb-1 block font-mono text-[10px] leading-[14px] tracking-[0.18em] text-[var(--ink-3)] uppercase">
               {t.categories[tool.category].name}
             </span>
           )}

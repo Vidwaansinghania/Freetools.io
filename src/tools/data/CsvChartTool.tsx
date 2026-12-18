@@ -5,7 +5,7 @@ import { detectDelimiter } from '../../lib/specs/data';
 import { downloadBlob } from '../../lib/format';
 
 const SAMPLE = 'month,revenue,costs\nJan,120,80\nFeb,150,95\nMar,170,110\nApr,160,105\nMay,210,130\nJun,240,150';
-const PALETTE = ['#cedc00', '#4f8cff', '#ff6b6b', '#2ec4b6', '#b388ff', '#ff9f1c', '#8d99ae', '#06d6a0'];
+const PALETTE = ['#f0b400', '#4f8cff', '#ff6b6b', '#2ec4b6', '#b388ff', '#ff9f1c', '#8d99ae', '#06d6a0'];
 type Kind = 'bar' | 'hbar' | 'line' | 'area' | 'pie';
 
 const num = (s: string) => Number(String(s).replace(/[,$%\s]/g, ''));

@@ -3,7 +3,7 @@ import { FileDropZone } from '../../components/FileDropZone';
 import { ErrorBox } from '../../components/ui';
 import { downloadText } from '../../lib/format';
 
-const SAMPLE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="240" height="160"><rect width="120" height="80" rx="10" fill="#1f2937"/><circle cx="40" cy="40" r="22" fill="#cedc00"/><path d="M70 52l14-24 14 24z" fill="#fff"/></svg>';
+const SAMPLE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="240" height="160"><rect width="120" height="80" rx="10" fill="#1f2937"/><circle cx="40" cy="40" r="22" fill="#ff4d4d"/><path d="M70 52l14-24 14 24z" fill="#fff"/></svg>';
 
 export default function SvgViewerTool() {
   const [code, setCode] = useState(SAMPLE);

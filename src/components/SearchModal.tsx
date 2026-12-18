@@ -117,7 +117,7 @@ export function SearchModal({ open, onClose, onSelectTool }: SearchModalProps) {
                     <span className="as-heading-sm block truncate">{meta?.title ?? tool.id}</span>
                     <span className="block truncate text-[13px] leading-[20px] text-[var(--ink-3)]">{meta?.summary}</span>
                   </span>
-                  <span className="hidden shrink-0 text-[11px] tracking-[1px] text-[var(--ink-3)] uppercase sm:inline">
+                  <span className="hidden shrink-0 font-mono text-[10px] tracking-[0.14em] text-[var(--ink-3)] uppercase sm:inline">
                     {t.categories[tool.category].name}
                   </span>
                   <Arrow className={active ? 'translate-x-1' : ''} />
@@ -127,7 +127,7 @@ export function SearchModal({ open, onClose, onSelectTool }: SearchModalProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between px-6 py-3 text-[11px] tracking-[1px] text-[var(--ink-3)] uppercase">
+        <div className="flex items-center justify-between px-6 py-3 font-mono text-[10px] tracking-[0.14em] text-[var(--ink-3)] uppercase">
           <div className="flex items-center gap-5">
             <span>{t.search.navigateHint}</span>
             <span>{t.search.openHint}</span>
